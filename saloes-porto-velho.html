@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salões de Porto Velho — Contato rápido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF6F4;
+    --plum:#3D2235;
+    --plum-soft:#6E5263;
+    --rose:#B76E79;
+    --rose-deep:#9A5360;
+    --line:#ECDDD9;
+    --card:#FFFFFF;
+    --wa:#25D366;
+    --wa-deep:#1EBE5D;
+    --done:#E8F6EC;
+    --warn-bg:#FBEAD1;
+    --warn-tx:#8A5A12;
+    --shadow:0 1px 2px rgba(61,34,53,.06), 0 6px 20px rgba(61,34,53,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--plum);
+    line-height:1.45;
+    padding:0 16px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  header{padding:32px 4px 18px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--rose);font-weight:600;margin-bottom:8px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:32px;line-height:1.05;letter-spacing:-.01em;
+  }
+  .sub{color:var(--plum-soft);font-size:14px;margin-top:10px}
+  .msg-preview{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;font-size:13px;color:var(--plum-soft);
+    box-shadow:var(--shadow);
+  }
+  .msg-preview b{color:var(--plum);font-weight:600}
+  .msg-preview .quote{
+    display:block;margin-top:4px;color:var(--plum);font-size:15px;
+    font-family:'Fraunces',serif;
+  }
+
+  .controls{
+    position:sticky;top:0;z-index:5;
+    background:linear-gradient(var(--bg) 72%, rgba(251,246,244,0));
+    padding:14px 0 12px;
+  }
+  .search{
+    width:100%;font-size:16px;font-family:inherit;color:var(--plum);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;box-shadow:var(--shadow);
+  }
+  .search:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:transparent}
+  .search::placeholder{color:#B6A3AC}
+  .meta{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:12px;padding:0 2px;font-size:13px;color:var(--plum-soft);
+  }
+  .progress-text b{color:var(--plum)}
+  .reset{
+    background:none;border:none;color:var(--rose-deep);font-weight:600;
+    font-size:13px;cursor:pointer;font-family:inherit;padding:4px;
+  }
+  .reset:hover{text-decoration:underline}
+
+  ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 14px 16px;box-shadow:var(--shadow);
+    display:flex;gap:12px;align-items:flex-start;
+    transition:opacity .2s ease, background .2s ease;
+  }
+  .card.done{background:var(--done);border-color:#CDE9D5}
+  .card.done .name{text-decoration:line-through;text-decoration-color:#A9CDB4}
+  .card.done .info{opacity:.62}
+  .num{
+    font-family:'Fraunces',serif;font-size:15px;font-weight:600;
+    color:var(--rose);min-width:24px;padding-top:2px;
+  }
+  .info{flex:1;min-width:0}
+  .name{font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+  .addr{color:var(--plum-soft);font-size:13px;margin-top:2px}
+  .phone{
+    color:var(--plum-soft);font-size:13px;margin-top:3px;
+    font-variant-numeric:tabular-nums;
+  }
+  .badge{
+    display:inline-block;margin-top:8px;background:var(--warn-bg);color:var(--warn-tx);
+    font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;
+  }
+
+  .actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .wa-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--wa);color:#fff;text-decoration:none;font-weight:600;
+    font-size:15px;font-family:inherit;border:none;cursor:pointer;
+    padding:12px 14px;border-radius:11px;width:100%;
+    transition:background .15s ease, transform .05s ease;
+  }
+  .wa-btn:hover{background:var(--wa-deep)}
+  .wa-btn:active{transform:scale(.985)}
+  .wa-btn svg{width:18px;height:18px;flex:none}
+  .check{
+    display:flex;align-items:center;gap:9px;cursor:pointer;
+    font-size:13.5px;color:var(--plum-soft);user-select:none;padding:2px;
+  }
+  .check input{
+    width:18px;height:18px;accent-color:var(--wa-deep);cursor:pointer;
+  }
+  .check.is-done{color:var(--wa-deep);font-weight:600}
+
+  .empty{text-align:center;color:var(--plum-soft);padding:48px 16px;font-size:14px}
+  footer{margin-top:28px;font-size:12px;color:#A892A0;line-height:1.6;padding:0 4px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Porto Velho · RO</div>
+    <h1>Salões de beleza<br>contato rápido</h1>
+    <p class="sub">30 salões. Toque no botão verde e o WhatsApp abre com a mensagem já escrita.</p>
+    <div class="msg-preview">
+      <b>Mensagem enviada:</b>
+      <span class="quote">"Olá, bom dia, com quem eu falo?"</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input class="search" id="search" type="search" placeholder="Buscar por nome ou bairro…" autocomplete="off">
+    <div class="meta">
+      <span class="progress-text"><b id="doneCount">0</b> de 30 contatados</span>
+      <button class="reset" id="reset">Limpar marcações</button>
+    </div>
+  </div>
+
+  <ul id="list"></ul>
+  <div class="empty" id="empty" style="display:none">Nenhum salão encontrado.</div>
+
+  <footer>
+    Dados coletados do Google Maps, Instagram e Facebook em junho de 2026 — confirme antes de ir, alguns podem ter mudado.
+    O Accanto (nº 30) estava temporariamente fechado na pesquisa.
+  </footer>
+</div>
+
+<script>
+const MESSAGE = "Olá, bom dia, com quem eu falo?";
+
+const SALOES = [
+  {n:1, nome:"Spaço Dellas", end:"R. Duque de Caxias, 1787 — São Cristóvão", fone:"(69) 3229-0406", tel:"556932290406"},
+  {n:2, nome:"Salão Neirys | Unissex", end:"R. Eduardo Lima e Silva, 1405 — Agenor M. de Carvalho", fone:"(69) 99267-9911", tel:"5569992679911"},
+  {n:3, nome:"Débora Gonzaga", end:"R. Gov. Ari Marcos, 1702 — Agenor M. de Carvalho", fone:"(69) 99382-9357", tel:"5569993829357"},
+  {n:4, nome:"Svim Instituto de Beleza", end:"Av. Rio Madeira, 3288 — Porto Velho Shopping", fone:"(69) 99988-7235", tel:"5569999887235"},
+  {n:5, nome:"Iara Almeida Studium de Beleza", end:"R. Ferro, 4463 — Flodoaldo Pontes Pinto", fone:"(69) 99383-1515", tel:"5569993831515"},
+  {n:6, nome:"GA Studium (Guilherme Andrade)", end:"Av. Pref. Chiquilito Erse, 2475 — Embratel", fone:"(69) 99251-2717", tel:"5569992512717"},
+  {n:7, nome:"Ruê Cachos", end:"R. Maj. Amarante, 934 — Arigolândia", fone:"(69) 99273-6331", tel:"5569992736331"},
+  {n:8, nome:"Ateliê de Beleza Johnson", end:"R. Maj. Amarante, 737 — Arigolândia", fone:"(69) 99283-0691", tel:"5569992830691"},
+  {n:9, nome:"Mais Q Bonita", end:"R. Geraldo Siqueira, 2570 — Conceição", fone:"(69) 99283-5777", tel:"5569992835777"},
+  {n:10, nome:"Eddy Vilard Studio", end:"R. Raimundo Cantuária, 3141 — Nova Porto Velho", fone:"(69) 99227-2721", tel:"5569992272721"},
+  {n:11, nome:"Edwyrlen Creative Salon", end:"Av. Rio Madeira, 3444 — Flodoaldo Pontes Pinto", fone:"(69) 99282-1140", tel:"5569992821140"},
+  {n:12, nome:"Spa da Beleza", end:"R. Duque de Caxias, 2270 — São Cristóvão", fone:"(69) 99314-8424", tel:"5569993148424"},
+  {n:13, nome:"Wal Studio Ritual Beleza", end:"Av. Jatuarana, 3888 — Conceição", fone:"(69) 99284-1161", tel:"5569992841161"},
+  {n:14, nome:"Cabelos Megahair Porto Velho", end:"Av. José Vieira Caúla, 3771-A — Embratel", fone:"(69) 99393-9312", tel:"5569993939312"},
+  {n:15, nome:"WA Salon", end:"Av. Sete de Setembro, 2161 — N. Sra. das Graças", fone:"(69) 99275-2111", tel:"5569992752111"},
+  {n:16, nome:"Silvanas Cabeleireiras", end:"R. João Goulart, 1736 — N. Sra. das Graças", fone:"(69) 99901-5724", tel:"5569999015724"},
+  {n:17, nome:"Black White Studium", end:"Av. Sete de Setembro, 1937 — N. Sra. das Graças", fone:"(69) 99389-6888", tel:"5569993896888"},
+  {n:18, nome:"Salão Frizô", end:"R. João Goulart, 3267 — São João Bosco", fone:"(69) 3224-5480", tel:"556932245480"},
+  {n:19, nome:"Bia Cabelos e Estética", end:"Av. Jatuarana, 4337 — Nova Floresta", fone:"(69) 3227-6354", tel:"556932276354"},
+  {n:20, nome:"Bibos Instituto de Beleza", end:"R. Venezuela, 2367 — Embratel", fone:"(69) 99979-5575", tel:"5569999795575"},
+  {n:21, nome:"Studio Tesoura Carioca", end:"R. Jacy Paraná, 3221 — Mato Grosso", fone:"(69) 98122-3181", tel:"5569981223181"},
+  {n:22, nome:"Le Space Cabelo & Estética", end:"R. Buenos Aires, 2425 — Embratel", fone:"(69) 99207-8172", tel:"5569992078172"},
+  {n:23, nome:"Miro's Cabeleireiros", end:"R. Benjamin Constant, 2317 — São Cristóvão", fone:"(69) 3224-3476", tel:"556932243476"},
+  {n:24, nome:"Studio PAIVVA", end:"R. Rev. Elias Fontes, 1735 — Agenor M. de Carvalho", fone:"(69) 3213-9026", tel:"556932139026"},
+  {n:25, nome:"Spazio N Capelli", end:"Av. Sete de Setembro, 1937 — N. Sra. das Graças", fone:"(69) 3221-2267", tel:"556932212267"},
+  {n:26, nome:"Espaço Bem Me Quero", end:"R. Manoel Laurentino de Souza, 2920 — Embratel", fone:"(69) 99383-0109", tel:"5569993830109"},
+  {n:27, nome:"Studio MARC", end:"R. José Camacho, 2857 — Liberdade", fone:"(69) 99900-1517", tel:"5569999001517"},
+  {n:28, nome:"M&C Studio", end:"Av. Rio de Janeiro, 2814 — Mato Grosso", fone:"(69) 99203-3819", tel:"5569992033819"},
+  {n:29, nome:"Encanto das Unhas", end:"R. Nova Iorque, 4539 — Caladinho", fone:"(69) 99230-8715", tel:"5569992308715"},
+  {n:30, nome:"Accanto Beleza & Estética", end:"R. Wanda Esteves, 2894 — Flodoaldo Pontes Pinto", fone:"(69) 99241-5865", tel:"5569992415865", aviso:"Estava fechado na pesquisa"},
+];
+
+const STORAGE_KEY = "saloes-contatados-pvh";
+let done = {};
+
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.045zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>';
+
+const listEl = document.getElementById('list');
+const emptyEl = document.getElementById('empty');
+const searchEl = document.getElementById('search');
+const doneCountEl = document.getElementById('doneCount');
+
+function waLink(tel){
+  return "https://wa.me/" + tel + "?text=" + encodeURIComponent(MESSAGE);
+}
+
+async function loadDone(){
+  try{
+    const r = await window.storage.get(STORAGE_KEY);
+    if(r && r.value) done = JSON.parse(r.value);
+  }catch(e){ done = {}; }
+}
+async function saveDone(){
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(done)); }
+  catch(e){ /* segue sem salvar */ }
+}
+
+function updateCount(){
+  doneCountEl.textContent = Object.values(done).filter(Boolean).length;
+}
+
+function render(filter=""){
+  const f = filter.trim().toLowerCase();
+  const items = SALOES.filter(s =>
+    !f || s.nome.toLowerCase().includes(f) || s.end.toLowerCase().includes(f)
+  );
+  listEl.innerHTML = "";
+  emptyEl.style.display = items.length ? "none" : "block";
+
+  for(const s of items){
+    const li = document.createElement('li');
+    li.className = "card" + (done[s.n] ? " done" : "");
+
+    li.innerHTML = `
+      <div class="num">${String(s.n).padStart(2,'0')}</div>
+      <div class="info">
+        <div class="name">${s.nome}</div>
+        <div class="addr">${s.end}</div>
+        <div class="phone">${s.fone}</div>
+        ${s.aviso ? `<span class="badge">⚠ ${s.aviso}</span>` : ``}
+        <div class="actions">
+          <a class="wa-btn" href="${waLink(s.tel)}" target="_blank" rel="noopener">
+            ${WA_ICON} Enviar WhatsApp
+          </a>
+          <label class="check ${done[s.n] ? "is-done" : ""}">
+            <input type="checkbox" data-n="${s.n}" ${done[s.n] ? "checked" : ""}>
+            ${done[s.n] ? "Contatado" : "Marcar como contatado"}
+          </label>
+        </div>
+      </div>`;
+    listEl.appendChild(li);
+  }
+
+  listEl.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', async ()=>{
+      const n = +cb.dataset.n;
+      done[n] = cb.checked;
+      await saveDone();
+      updateCount();
+      render(searchEl.value);
+    });
+  });
+}
+
+searchEl.addEventListener('input', ()=> render(searchEl.value));
+
+document.getElementById('reset').addEventListener('click', async ()=>{
+  done = {};
+  await saveDone();
+  updateCount();
+  render(searchEl.value);
+});
+
+(async ()=>{
+  await loadDone();
+  updateCount();
+  render();
+})();
+</script>
+</body>
+</html>
